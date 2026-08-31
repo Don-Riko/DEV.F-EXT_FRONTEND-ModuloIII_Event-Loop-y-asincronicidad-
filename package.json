@@ -1,0 +1,22 @@
+{
+  "name": "cafeteria-simulador-pedidos",
+  "version": "1.0.0",
+  "description": "Simulador asincrónico de pedidos de una cafetería usando el Event Loop: setTimeout, Promises y async/await. Proyecto de práctica de asincronicidad con JavaScript (ES6+).",
+  "type": "module",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js"
+  },
+  "keywords": [
+    "event-loop",
+    "asincronicidad",
+    "promises",
+    "async-await",
+    "setTimeout",
+    "javascript",
+    "es6",
+    "devf"
+  ],
+  "author": "Don-Riko",
+  "license": "MIT"
+}
