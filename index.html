@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <title>☕ Cafetería — Simulador de Pedidos</title>
+    <style>
+      :root {
+        --primario: #b45309;
+        --primario-osc: #92400e;
+        --proceso: #f59e0b;
+        --completado: #16a34a;
+        --tarjeta: #ffffff;
+        --texto: #0f172a;
+        --gris: #64748b;
+        --borde: #e7e5e4;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+        background: linear-gradient(135deg, #fef3c7, #f5f5f4);
+        color: var(--texto);
+        min-height: 100vh;
+        padding: 24px 16px;
+      }
+      .container {
+        max-width: 720px;
+        margin: 0 auto;
+      }
+      header {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+      header h1 {
+        margin: 0 0 6px;
+        font-size: 2rem;
+      }
+      header p {
+        margin: 0;
+        color: var(--gris);
+      }
+      .barra {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-bottom: 20px;
+      }
+      button {
+        background: var(--primario);
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        padding: 12px 20px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s, transform 0.05s;
+      }
+      button:hover {
+        background: var(--primario-osc);
+      }
+      button:active {
+        transform: scale(0.97);
+      }
+      button.secundario {
+        background: #e7e5e4;
+        color: var(--texto);
+      }
+      button.secundario:hover {
+        background: #d6d3d1;
+      }
+      .contadores {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        margin-bottom: 18px;
+        flex-wrap: wrap;
+      }
+      .chip {
+        background: #fff;
+        border: 1px solid var(--borde);
+        border-radius: 999px;
+        padding: 6px 14px;
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+      .chip .num {
+        color: var(--primario-osc);
+      }
+      ul#orderList {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 12px;
+      }
+      li.pedido {
+        background: var(--tarjeta);
+        border: 1px solid var(--borde);
+        border-left: 5px solid var(--proceso);
+        border-radius: 12px;
+        padding: 14px 16px;
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+        transition: border-color 0.3s;
+      }
+      li.pedido.completado {
+        border-left-color: var(--completado);
+      }
+      .pedido-cabecera {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+      }
+      .pedido-titulo {
+        font-weight: 700;
+      }
+      .pedido-bebida {
+        color: var(--gris);
+        font-size: 0.9rem;
+        font-weight: 400;
+        margin-left: 6px;
+      }
+      .estado {
+        font-size: 0.85rem;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+      .estado.en-proceso {
+        background: #fef3c7;
+        color: var(--primario-osc);
+      }
+      .estado.completado {
+        background: #dcfce7;
+        color: var(--completado);
+      }
+      .progreso {
+        margin-top: 10px;
+        height: 8px;
+        background: #f5f5f4;
+        border-radius: 999px;
+        overflow: hidden;
+      }
+      .progreso .barra-int {
+        height: 100%;
+        width: 0%;
+        background: var(--proceso);
+        transition: width 0.15s linear;
+      }
+      li.pedido.completado .barra-int {
+        background: var(--completado);
+        width: 100% !important;
+      }
+      .vacio {
+        text-align: center;
+        color: var(--gris);
+        padding: 30px 10px;
+      }
+      footer {
+        text-align: center;
+        color: var(--gris);
+        font-size: 0.85rem;
+        margin-top: 24px;
+      }
+      footer a {
+        color: var(--primario-osc);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>☕ Cafetería: Simulador de Pedidos</h1>
+        <p>Event Loop y asincronicidad — setTimeout · Promises · async/await — DEV.F Módulo III</p>
+      </header>
+
+      <div class="barra">
+        <button id="addOrderBtn">➕ Agregar Pedido</button>
+        <button id="add3Btn" class="secundario">➕➕ Agregar 3 pedidos</button>
+        <button id="clearBtn" class="secundario">🧹 Limpiar completados</button>
+      </div>
+
+      <div class="contadores">
+        <span class="chip">⏳ En proceso: <span class="num" id="cont-proceso">0</span></span>
+        <span class="chip">✅ Completados: <span class="num" id="cont-completados">0</span></span>
+        <span class="chip">📋 Total: <span class="num" id="cont-total">0</span></span>
+      </div>
+
+      <ul id="orderList"></ul>
+
+      <footer>
+        Código fuente en
+        <a
+          href="https://github.com/Don-Riko/DEV.F-EXT_FRONTEND-ModuloIII_Event-Loop-y-asincronicidad-"
+          target="_blank"
+          rel="noopener"
+          >GitHub</a
+        >. Datos base del gist del sensei.
+      </footer>
+    </div>
+
+    <!-- Importamos el MISMO módulo de lógica usado en consola (ES Modules) -->
+    <script type="module" src="./src/ui.js?v=1"></script>
+  </body>
+</html>
